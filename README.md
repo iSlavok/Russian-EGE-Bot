@@ -126,3 +126,19 @@ docker compose --profile test run --rm bot-test   # тесты (Postgres под�
 uv run ruff check src/                            # линт
 uv run pyright src/                               # типы
 ```
+
+---
+
+## Сервер
+
+База профиля `prod` работает на образе `pgbackrest-docker`: WAL и бэкапы уходят в S3, рядом нужен `pgbackrest.env`
+(по `pgbackrest.env.example`, права 600). У профиля `dev` своя база `postgres-dev` на обычном `postgres:17`.
+
+Когда на одном сервере несколько копий бота, у каждой в `.env` свои значения (по умолчанию — первая копия):
+
+| Переменная | По умолчанию | Что |
+|---|---|---|
+| `BACKUP_NAME` | `russian-bot` | имя бэкапа в S3, у каждой копии своё |
+| `BACKUP_MINUTE` | `25` | минута запуска бэкапов, чтобы копии не делали их одновременно |
+| `PG_HOST_PORT` | `5439` | порт Postgres на `127.0.0.1` |
+| `REDIS_HOST_PORT` | `6367` | порт Redis на `127.0.0.1` |
