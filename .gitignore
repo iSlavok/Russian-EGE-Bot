@@ -17,3 +17,4 @@ logs/
 
 rich_formatting
 docs
+pgbackrest.env
